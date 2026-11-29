@@ -129,6 +129,17 @@ function drawWrecker(ctx, part) {
   ctx.moveTo(pivot.x, pivot.y);
   for (let i = 1; i < chain.length; i++) ctx.lineTo(chain[i].x, chain[i].y);
   ctx.stroke();
+  // Motion streaks: when the ball is swinging fast, draw its path so the
+  // player can read where the smash is coming from.
+  const speed = Math.hypot(ball.vx ?? 0, ball.vy ?? 0);
+  if (speed > 500) {
+    ctx.strokeStyle = 'rgba(47, 53, 66, 0.35)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(ball.x - (ball.vx / speed) * 52, ball.y - (ball.vy / speed) * 52);
+    ctx.lineTo(ball.x - (ball.vx / speed) * 14, ball.y - (ball.vy / speed) * 14);
+    ctx.stroke();
+  }
   // The ball: dark steel with spikes.
   const g = ctx.createRadialGradient(ball.x - 9, ball.y - 10, 3, ball.x, ball.y, ball.radius);
   g.addColorStop(0, '#6b7686');
