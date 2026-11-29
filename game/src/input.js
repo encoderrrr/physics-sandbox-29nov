@@ -48,11 +48,20 @@ export function createInput(game, canvas) {
     return null;
   }
 
+  canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+
   canvas.addEventListener('pointerdown', (ev) => {
     const p = toWorld(ev);
     input.mouse = { ...p, down: true };
     canvas.setPointerCapture(ev.pointerId);
     if (p.y > GROUND_Y - 4) return; // below the yard is the toolbar's job
+    // Right-click erases whatever is under the cursor, whichever tool
+    // is picked: the fastest way to fix a misplaced part.
+    if (ev.button === 2) {
+      const part = partAt(p.x, p.y);
+      if (part) game.removePartById(part.id);
+      return;
+    }
     if (input.tool === 'beam') {
       const snap = nearestSnapPoint(game.world, p.x, p.y);
       input.dragStart = snap ? { x: snap.x, y: snap.y } : p;
