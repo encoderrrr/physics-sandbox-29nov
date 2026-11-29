@@ -80,7 +80,7 @@ function listRefusals(dir: string): string[] {
       .filter((e) => e.isFile() && !e.name.startsWith('.'))
       .map((e) => e.name)
       .sort();
-    if (shots.length === 0) found.push('dossier: screenshots/ holds no image');
+    if (shots.length < 3) found.push(`dossier: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'} (3 or 4 required)`);
     if (shots.length > 4) found.push(`dossier cap: screenshots/ has ${shots.length} files (max 4)`);
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     for (const name of shots) {
