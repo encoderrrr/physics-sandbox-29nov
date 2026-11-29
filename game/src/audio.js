@@ -54,11 +54,18 @@ function noiseBurst(dur, gain, lowFreq) {
   src.start();
 }
 
-/** Play one named effect. `power` 0..1 scales the volume. */
+/** Play one named effect. `power` 0..1 scales the volume. Thuds are
+ *  rate-limited: a tower settling can fire a dozen in one frame, and
+ *  nobody wants to hear all of them. */
+let lastThudAt = 0;
 export function playSound(name, power = 0.6) {
   if (!audioCtx) return;
-  if (name === 'thud') noiseBurst(0.12, 0.5 * power, 320);
-  else if (name === 'snap') {
+  if (name === 'thud') {
+    const now = performance.now();
+    if (now - lastThudAt < 70) return;
+    lastThudAt = now;
+    noiseBurst(0.12, 0.5 * power, 320);
+  } else if (name === 'snap') {
     noiseBurst(0.09, 0.7 * power, 2400);
     tone(180, 0.08, 'square', 0.12 * power, 60);
   } else if (name === 'place') tone(520, 0.07, 'triangle', 0.18, 660);
