@@ -48,6 +48,16 @@ createServer((request, response) => {
     response.writeHead(404).end('not found');
     return;
   }
+  // A HEAD request gets the same headers with no body, like any static host.
+  if (request.method === 'HEAD') {
+    response.writeHead(200, {
+      'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
+      'content-length': size,
+      'cache-control': 'no-store',
+    });
+    response.end();
+    return;
+  }
   response.writeHead(200, {
     'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
     'content-length': size,
