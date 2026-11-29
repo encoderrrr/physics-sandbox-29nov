@@ -1,0 +1,58 @@
+/* Tumbleworks — yard UI. Canvas draws the world; this styles the frame. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #1d2b36;
+  color: #f2ede4;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 24px; }
+header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 30px; letter-spacing: 1px; color: #ffd94d; }
+.tagline { margin: 0; color: #b9c7d1; font-style: italic; }
+#hud { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
+#hud b { color: #ffd94d; }
+
+#challenge-bar {
+  display: flex; align-items: center; gap: 12px;
+  background: #2fae4e; color: #fff; border-radius: 8px;
+  padding: 8px 12px; margin: 10px 0; font-weight: 600;
+}
+#challenge-bar span { flex: 1; }
+
+#yard {
+  display: block; width: 100%; height: auto;
+  border-radius: 10px; border: 3px solid #0f1a22;
+  background: #7ec8e3; cursor: crosshair;
+  touch-action: none;
+}
+
+#toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  background: #2b3d4a; border-radius: 8px; padding: 10px; margin-top: 10px;
+}
+#toolbar .sep { width: 2px; align-self: stretch; background: #4a5f6e; margin: 0 4px; }
+button {
+  font: inherit; font-size: 15px; font-weight: 600;
+  color: #f2ede4; background: #3d5566;
+  border: 2px solid #54708a; border-radius: 8px;
+  padding: 8px 12px; cursor: pointer;
+}
+button:hover { background: #4a6a80; }
+button.active { background: #e8b64c; color: #231a06; border-color: #ffd94d; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.on { background: #2fae4e; border-color: #7be495; }
+#test-btn { background: #c0392b; border-color: #e74c3c; }
+#test-btn:not(:disabled):hover { background: #e74c3c; }
+kbd {
+  background: #1d2b36; border-radius: 4px; padding: 1px 6px;
+  font-size: 12px; margin-left: 4px;
+}
+#tool-hint { color: #b9c7d1; margin: 8px 2px 0; min-height: 1.2em; }
+
+#result {
+  margin-top: 10px; padding: 12px 14px; border-radius: 8px;
+  background: #e8b64c; color: #231a06; font-size: 17px;
+}
+footer { color: #b9c7d1; font-size: 14px; line-height: 1.5; }
+footer .credit { color: #8ba0ad; font-size: 13px; }
