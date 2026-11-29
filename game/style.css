@@ -39,6 +39,7 @@ button {
   padding: 8px 12px; cursor: pointer;
 }
 button:hover { background: #4a6a80; }
+button:active { transform: translateY(1px); }
 button.active { background: #e8b64c; color: #231a06; border-color: #ffd94d; }
 button:disabled { opacity: 0.45; cursor: default; }
 button.on { background: #2fae4e; border-color: #7be495; }
