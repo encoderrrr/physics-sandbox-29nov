@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🏗️ TUMBLEWORKS</h1>
+      <p class="tagline">Build it. Break it. Build it better.</p>
+      <div id="hud">
+        <span>Height <b id="height-val">0 px</b></span>
+        <span>Parts <b id="parts-val">0</b></span>
+        <span>Score <b id="score-val">0</b></span>
+        <span>Best <b id="best-val">0</b></span>
+      </div>
+    </header>
+
+    <div id="challenge-bar">
+      <span id="challenge-state">Free play — press T for the Tower Challenge</span>
+      <button id="challenge-btn" type="button">🏆 Tower Challenge</button>
+      <button id="test-btn" type="button" disabled>💥 TEST IT!</button>
+    </div>
+
+    <canvas id="yard"></canvas>
+
+    <div id="toolbar">
+      <button type="button" data-tool="beam" data-hint="Drag to lay a wooden beam">🪵 Beam <kbd>1</kbd></button>
+      <button type="button" data-tool="block" data-hint="Click to drop a crate">📦 Crate <kbd>2</kbd></button>
+      <button type="button" data-tool="ball" data-hint="Click to drop a bouncy ball">🔴 Ball <kbd>3</kbd></button>
+      <button type="button" data-tool="weight" data-hint="Click to drop a steel weight">⚓ Weight <kbd>4</kbd></button>
+      <button type="button" data-tool="wrecker" data-hint="Click to hang the wrecking ball">🏗️ Wrecker <kbd>5</kbd></button>
+      <button type="button" data-tool="eraser" data-hint="Click a part to remove it">🧽 Eraser <kbd>6</kbd></button>
+      <span class="sep"></span>
+      <button id="run-btn" type="button">▶ Run physics</button>
+      <button id="example-btn" type="button">🏠 Example tower</button>
+      <button id="clear-btn" type="button">🗑️ Clear</button>
+      <button id="sound-btn" type="button">🔊 Sound: On</button>
+    </div>
+    <p id="tool-hint">Drag to lay a wooden beam</p>
+
+    <div id="result" hidden></div>
+
+    <footer>
+      <p><b>How to play:</b> pick a tool, build on the yard, press <b>Run physics</b> to watch it live.
+      <b>Space</b> runs/pauses, <b>T</b> starts the Tower Challenge, <b>C</b> clears, <b>A</b> drops an anchor pin.
+      In the challenge, build above the green line, then press <b>TEST IT!</b> — survive 12 seconds of
+      wrecking ball and wind to score.</p>
+      <p class="credit">Tumbleworks — an original physics sandbox. No images, no libraries, no network: every pixel is drawn in code and every sound is synthesized.</p>
+    </footer>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
